@@ -38,7 +38,8 @@ jobs:
         run: |
           set -euo pipefail
           # The block between BEGIN and END is copied verbatim from
-          # .github/scripts/lib/semver.sh of dirloom/dirloom: SemVer 2.0.0
+          # .github/scripts/lib/semver.sh of dirloom/dirloom, at
+          # release/v0.4.0-rc1 4265ed3 (dirloom/dirloom#102): SemVer 2.0.0
           # precedence, not GNU `sort -V`, which puts 0.4.0 before 0.4.0-rc1.
           # BEGIN semver.sh
           _SEMVER_DIGITS='0123456789'
@@ -203,7 +204,8 @@ jobs:
           fi
           current="$(python3 -c 'import json; print(json.load(open("dirloom.json")).get("version",""))')"
           # The block between BEGIN and END is copied verbatim from
-          # .github/scripts/update-scoop.sh of dirloom/dirloom.
+          # .github/scripts/update-scoop.sh of dirloom/dirloom, at
+          # release/v0.4.0-rc1 4265ed3.
           # BEGIN scoop decision
           current="${current//$'\r'/}"
           if [[ -f dirloom.json && -z "$current" ]]; then
